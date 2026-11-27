@@ -1,4 +1,4 @@
-/* $Id: RemoteUserTool.cpp,v 1.8 2019/07/31 06:59:15 severin Exp $ */
+/* $Id: RemoteUserTool.cpp,v 1.9 2026/11/26 03:28:16 severin Exp $ */
 
 /***
 
@@ -366,8 +366,8 @@ bool  EEDB::Tools::RemoteUserTool::verify_remote_user() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -453,8 +453,8 @@ vector<EEDB::Collaboration*>  EEDB::Tools::RemoteUserTool::fetch_user_collaborat
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -542,8 +542,8 @@ EEDB::SPStream*  EEDB::Tools::RemoteUserTool::stream_uploaded_data_sources(strin
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;

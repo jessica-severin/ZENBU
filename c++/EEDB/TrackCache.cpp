@@ -1,4 +1,4 @@
-/*  $Id: TrackCache.cpp,v 1.84 2026/02/18 04:11:27 severin Exp $ */
+/*  $Id: TrackCache.cpp,v 1.85 2026/11/26 03:27:21 severin Exp $ */
 
 /*******
 
@@ -676,8 +676,8 @@ bool  EEDB::TrackCache::remote_sync_segment(EEDB::ZDX::ZDXsegment* zseg, EEDB::U
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -767,8 +767,8 @@ bool  EEDB::TrackCache::remote_sync_region(string assembly_name, string chrom_na
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;

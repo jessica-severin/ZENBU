@@ -1,4 +1,4 @@
-/* $Id: UploadServer.cpp,v 1.59 2026/08/20 05:13:47 severin Exp $ */
+/* $Id: UploadServer.cpp,v 1.60 2026/11/26 03:28:51 severin Exp $ */
 
 /***
 
@@ -1205,8 +1205,8 @@ void  EEDB::WebServices::UploadServer::receive_file_data() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                 (const unsigned char*)key.c_str(), key.length(), 
                                 (const unsigned char*)_safe_upload_filename.c_str(), _safe_upload_filename.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) {
       sprintf(&(res_hexstring[i * 2]), "%02x", result[i]);
     }

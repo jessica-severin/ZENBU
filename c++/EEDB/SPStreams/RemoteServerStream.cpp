@@ -1,4 +1,4 @@
-/* $Id: RemoteServerStream.cpp,v 1.73 2020/10/02 23:44:15 severin Exp $ */
+/* $Id: RemoteServerStream.cpp,v 1.74 2026/11/26 03:26:56 severin Exp $ */
 
 /***
 
@@ -551,8 +551,8 @@ void EEDB::SPStreams::RemoteServerStream::_stream_peers() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
 
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -602,6 +602,7 @@ MQDB::DBObject* EEDB::SPStreams::RemoteServerStream::_fetch_object_by_id(string 
   MQDB::unparse_dbid(fid, uuid, objID, objClass);  
   if(uuid.empty()) { return NULL; }
   
+  //fprintf(stderr, "RemoteServerStream::_fetch_object_by_id : %s\n", fid.c_str());
   rapidxml::xml_document<>       doc;
   rapidxml::xml_node<>           *root_node;
   
@@ -646,8 +647,8 @@ MQDB::DBObject* EEDB::SPStreams::RemoteServerStream::_fetch_object_by_id(string 
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -799,8 +800,8 @@ void  EEDB::SPStreams::RemoteServerStream::_stream_chromosomes(string assembly_n
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -970,8 +971,8 @@ void  EEDB::SPStreams::RemoteServerStream::_stream_data_sources(string classname
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1112,8 +1113,8 @@ void  EEDB::SPStreams::RemoteServerStream::_stream_features_by_metadata_search(s
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1295,8 +1296,8 @@ bool  EEDB::SPStreams::RemoteServerStream::_stream_by_named_region(string assemb
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1468,8 +1469,8 @@ string  EEDB::SPStreams::RemoteServerStream::fetch_region_sequence(EEDB::User* u
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1563,8 +1564,8 @@ EEDB::Configuration*  EEDB::SPStreams::RemoteServerStream::fetch_config_by_uuid(
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1651,8 +1652,8 @@ vector<EEDB::Configuration*>  EEDB::SPStreams::RemoteServerStream::fetch_configs
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1760,8 +1761,8 @@ EEDB::SPStreams::RemoteServerStream::fetch_configs_by_metadata_search(string con
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1851,8 +1852,8 @@ vector<EEDB::Collaboration*>  EEDB::SPStreams::RemoteServerStream::fetch_collabo
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1949,8 +1950,8 @@ void  EEDB::SPStreams::RemoteServerStream::mirror_remote_trackcaches(string hash
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;

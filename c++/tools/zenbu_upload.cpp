@@ -1,4 +1,4 @@
-/* $Id: zenbu_upload.cpp,v 1.29 2025/07/28 05:32:33 severin Exp $ */
+/* $Id: zenbu_upload.cpp,v 1.30 2026/11/26 03:25:00 severin Exp $ */
 
 /****
  
@@ -523,8 +523,8 @@ bool  verify_remote_user() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -702,8 +702,8 @@ bool  upload_file_prep() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -893,8 +893,8 @@ bool  bulk_upload_filelist() {
     unsigned char* result = HMAC(EVP_sha256(),
                                  (const unsigned char*)key.c_str(), key.length(),
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1032,8 +1032,8 @@ bool  upload_file_send(string input_file) {
                                  (const unsigned char*)safe_filename.c_str(),
                                  safe_filename.length(),
                                  NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1269,8 +1269,8 @@ bool list_collaborations() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1387,8 +1387,8 @@ void show_upload_queue() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1508,8 +1508,8 @@ bool  share_uploads(map<string, bool> source_ids) {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1615,8 +1615,8 @@ bool  delete_upload() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -1796,8 +1796,8 @@ bool send_mdata_edit_commands() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
