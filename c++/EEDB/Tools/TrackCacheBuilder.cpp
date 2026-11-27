@@ -1,4 +1,4 @@
-/* $Id: TrackCacheBuilder.cpp,v 1.225 2024/10/08 02:42:47 severin Exp $ */
+/* $Id: TrackCacheBuilder.cpp,v 1.226 2026/10/17 01:42:02 severin Exp $ */
 
 /***
 
@@ -526,6 +526,7 @@ bool  EEDB::Tools::TrackCacheBuilder::autobuild_track_cache() {
     
   string   assembly_name = _parameters["assembly_name"];
   string   chrom_name    = _parameters["chrom_name"];
+  find_assembly(assembly_name); //to load into cache
   if(_parameters.find("reqid") != _parameters.end()) {
     long reqid = strtol(_parameters["reqid"].c_str(), NULL, 10);
     _current_request = EEDB::TrackRequest::fetch_by_id(_userDB, reqid);
