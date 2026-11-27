@@ -1,4 +1,4 @@
-/* $Id: ResizeFeatures.cpp,v 1.8 2012/10/02 06:12:42 severin Exp $ */
+/* $Id: ResizeFeatures.cpp,v 1.9 2026/10/20 06:40:56 severin Exp $ */
 
 /***
 
@@ -300,6 +300,11 @@ EEDB::Feature* EEDB::SPStreams::ResizeFeatures::_process_feature(EEDB::Feature* 
   long int  start = feature->chrom_start();
   long int  end   = feature->chrom_end();
 
+  if(mode == "shrink_center") {
+    long center = (start + end) / 2;
+    feature->chrom_start(center);
+    feature->chrom_end(center);
+  }
   if(mode == "shrink_start") {
     feature->chrom_end(start);
   }
