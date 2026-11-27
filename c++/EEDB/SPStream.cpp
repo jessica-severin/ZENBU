@@ -1,4 +1,4 @@
-/* $Id: SPStream.cpp,v 1.113 2025/02/27 04:49:21 severin Exp $ */
+/* $Id: SPStream.cpp,v 1.114 2026/10/16 08:24:52 severin Exp $ */
 
 /***
 
@@ -112,6 +112,7 @@ The rest of the documentation details each of the object methods. Internal metho
 #include <EEDB/SPStreams/SamFlagFilter.h>
 #include <EEDB/SPStreams/GapFilterAnnotate.h>
 #include <EEDB/SPStreams/Limiter.h>
+#include <EEDB/SPStreams/SequenceExtract.h>
 
 
 using namespace std;
@@ -627,6 +628,7 @@ EEDB::SPStream* EEDB::SPStream::_xmlnode_create_spstream(void *xml_node) {
   if(modname == "Limiter")           { spstream = new EEDB::SPStreams::Limiter(xml_node); }
   if(modname == "Proxy")             { spstream = new EEDB::SPStreams::Proxy(xml_node); }
   if(modname == "SiteFinder")        { spstream = new EEDB::SPStreams::SiteFinder(xml_node); }
+  if(modname == "SequenceExtract")   { spstream = new EEDB::SPStreams::SequenceExtract(xml_node); }
   if(modname == "DemultiplexSource") { spstream = new EEDB::SPStreams::DemultiplexSource(xml_node); }
   if(modname == "PairReads")         { spstream = new EEDB::SPStreams::PairReads(xml_node); }
   if(modname == "CAGECorrection")    { spstream = new EEDB::SPStreams::CAGECorrection(xml_node); }
