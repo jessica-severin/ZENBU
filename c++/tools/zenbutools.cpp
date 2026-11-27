@@ -1,4 +1,4 @@
-/* $Id: zenbutools.cpp,v 1.26 2026/08/20 06:55:10 severin Exp $ */
+/* $Id: zenbutools.cpp,v 1.28 2026/11/26 03:24:20 severin Exp $ */
 
 /****
  
@@ -309,6 +309,7 @@ int main(int argc, char *argv[]) {
     login_ok = verify_remote_user();
   }
   if(!login_ok) { usage(); }
+  //if(_verbose) { printf("remote login as %s\n", _user_profile->email_identity().c_str()); }
 
 
   // local registry to help manage local files and locally built zenbu-dbs
@@ -342,6 +343,11 @@ int main(int argc, char *argv[]) {
   webservice->postprocess_parameters();
   webservice->set_user_profile(_user_profile);
   
+  if(_verbose) {
+    EEDB::SPStream *stream = webservice->region_stream();
+    printf("region stream:\n%s\n", stream->xml().c_str());
+  }
+
    
   //
   // prepare/build local file into oscdb/bamdb/bigwigdb for integration into scripting system
@@ -531,8 +537,8 @@ bool  verify_remote_user() {
     unsigned char* result = HMAC(EVP_sha256(), 
                                  (const unsigned char*)key.c_str(), key.length(), 
                                  (const unsigned char*)paramXML.c_str(), paramXML.length(), NULL, &md_len);
-    static char res_hexstring[64]; //expect 32 so this is safe
-    bzero(res_hexstring, 64);
+    static char res_hexstring[128]; //expect 32 byte, so 64 hex, so 128 is safe
+    bzero(res_hexstring, 128);
     for(unsigned i = 0; i < md_len; i++) { sprintf(&(res_hexstring[i * 2]), "%02x", result[i]); }
     
     string credentials = string("x-zenbu-magic: ") + res_hexstring;
@@ -845,19 +851,27 @@ void show_object() {
 void show_config() {
   if(_parameters.find("format") == _parameters.end()) { _parameters["format"] = "xml"; }
 
+  get_cmdline_user();
+
+  //EEDB::SPStreams::RemoteServerStream *rstream = EEDB::SPStreams::RemoteServerStream::new_from_url(_parameters["_url"]);  //remote zenbu
+  //EEDB::Configuration* config = rstream->fetch_config_by_uuid(_user_profile, _parameters["id"]);
+
   EEDB::WebServices::ConfigServer *configservice = new EEDB::WebServices::ConfigServer();
-  configservice->parse_config_file("/etc/zenbu/zenbu.conf");
+  configservice->add_seed_url(_registry_db->url());  //local registry
+  configservice->add_seed_url(_parameters["_url"]);  //remote zenbu
+  configservice->init_db();
   configservice->init_service_request();
-  map<string,string>::iterator param;  
+  map<string,string>::iterator param;
   for(param = _parameters.begin(); param != _parameters.end(); param++) {
     configservice->set_parameter((*param).first, (*param).second);
+    if(_verbose) { printf("param %s : (%s)\n", (*param).first.c_str(), (*param).second.c_str()); }
+  }
+  if(_parameters.find("collab") != _parameters.end()) {
+    configservice->set_parameter("collab", _parameters["collab"]);
   }
   configservice->postprocess_parameters();
-  
-  get_cmdline_user();
   configservice->set_user_profile(_user_profile);
-  
-  
+
   EEDB::Configuration* config = configservice->get_config_uuid(_parameters["id"]);
   if(config) {
     printf("\n");
