@@ -27,7 +27,7 @@ SRCS_C = Assembly.cpp Chrom.cpp ChromChunk.cpp \
          SPStreams/FilterSubfeatures.cpp SPStreams/RenameExperiments.cpp SPStreams/RescalePseudoLog.cpp \
          SPStreams/OverlapAnnotate.cpp SPStreams/MetadataFilter.cpp SPStreams/MetadataManipulate.cpp \
          SPStreams/CachePoint.cpp SPStreams/RemoteServerStream.cpp SPStreams/StrandFilter.cpp SPStreams/FlipStrand.cpp \
-         SPStreams/MannWhitneyRanksum.cpp SPStreams/OverlapMerge.cpp SPStreams/SiteFinder.cpp \
+         SPStreams/MannWhitneyRanksum.cpp SPStreams/OverlapMerge.cpp SPStreams/SiteFinder.cpp SPStreams/SequenceExtract.cpp \
          SPStreams/FoldChange.cpp SPStreams/DemultiplexSource.cpp SPStreams/CAGECorrection.cpp SPStreams/AppendExpression.cpp \
          SPStreams/AddLinkedMetadata.cpp SPStreams/PairReads.cpp SPStreams/EdgeLengthFilter.cpp \
          SPStreams/SubfeaturesToEdges.cpp SPStreams/MergeEdges.cpp SPStreams/SamFlagFilter.cpp SPStreams/GapFilterAnnotate.cpp \
