@@ -1,4 +1,4 @@
-/* $Id: Peer.cpp,v 1.161 2026/08/20 05:15:00 severin Exp $ */
+/* $Id: Peer.cpp,v 1.162 2026/11/26 05:26:48 severin Exp $ */
 
 /***
 
@@ -653,6 +653,7 @@ bool EEDB::Peer::is_valid() {
   //_database_is_valid == 0  means tested but failed
   //_database_is_valid == 1  means tested and OK
 
+  if(_is_remote && _source_stream && (_source_stream->classname() == EEDB::SPStreams::RemoteServerStream::class_name)) { return true; }
   if(_database_is_valid == 1) { return true; }
   if(_database_is_valid == 0) { return false; }
 
@@ -1005,7 +1006,7 @@ bool EEDB::Peer::_multipeer_network_search(map<string, EEDB::Peer*> &uuid_peers,
     rstream->clear_filters();
     for(it = uuid_peers.begin(); it != uuid_peers.end(); it++) {
       if((*it).second == NULL) {
-        //fprintf(stderr, "add [%s] to peer filter\n", (*it).first.c_str());
+        //fprintf(stderr, "add [%s] to RemoteServerStream peer filter\n", (*it).first.c_str());
         rstream->add_peer_id_filter((*it).first.c_str());
       }
     }
@@ -1031,7 +1032,7 @@ bool EEDB::Peer::_multipeer_add_testdone(map<string, EEDB::Peer*> &uuid_peers, E
   if(peer == NULL) { return false; }
   for(it = uuid_peers.begin(); it != uuid_peers.end(); it++) {
     if((it->first == peer->uuid()) or (it->first == peer->alias())) {
-      //fprintf(stderr, "found uuid match [%s]\n", peer->uuid());
+      //fprintf(stderr, "_multipeer_add_testdone found uuid match [%s]\n", peer->uuid());
       if(peer->is_valid()) { 
         it->second = peer;
       }
